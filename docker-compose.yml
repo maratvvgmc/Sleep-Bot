@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    container_name: morpheuz_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Кладём базу и голосовые в один смонтированный каталог — так они
+      # переживают пересборку/перезапуск контейнера. Не мешает значению
+      # DB_PATH в .env, эта переменная имеет приоритет ниже (env_file грузится
+      # первым, а этот блок его переопределяет специально под контейнер).
+      DB_PATH: /app/data/sleep_bot.db
+    volumes:
+      - ./data:/app/data
+      - ./voice_dreams:/app/voice_dreams
